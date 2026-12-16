@@ -26,6 +26,13 @@ jobs:
         shell: pwsh
         run: |
           $url = "https://github.com/UB-Mannheim/tesseract/releases/download/5.4.0.20240606/tesseract-ocr-w64-setup-5.4.0.20240606.exe"
+          $installer = "$env:TEMP\tesseract-setup.exe"
+          Invoke-WebRequest -Uri $url -OutFile $installer
+          Start-Process -FilePath $installer -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=C:\Program Files\Tesseract-OCR" -Wait
+          if (!(Test-Path "C:\Program Files\Tesseract-OCR\tesseract.exe")) {
+            throw "Tesseract installation failed"
+          }
+          $url = "https://github.com/UB-Mannheim/tesseract/releases/download/5.4.0.20240606/tesseract-ocr-w64-setup-5.4.0.20240606.exe"
           }
 
       - name: Build one-file EXE
