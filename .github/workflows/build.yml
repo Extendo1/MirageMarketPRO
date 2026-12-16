@@ -25,7 +25,7 @@ jobs:
       - name: Download Tesseract OCR
         shell: pwsh
         run: |
-          $url = "https://github.com/UB-Mannheim/tesseract/releases/download/5.4.0.20240606/tesseract-ocr-w64-setup-5.4.0.20240606.exe"
+          $url = "https://digi.bib.uni-mannheim.de/tesseract/tesseract-ocr-w64-setup-5.4.0.20240606.exe"
           $installer = "$env:TEMP\tesseract-setup.exe"
           Invoke-WebRequest -Uri $url -OutFile $installer
           Start-Process -FilePath $installer -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=C:\Program Files\Tesseract-OCR" -Wait
